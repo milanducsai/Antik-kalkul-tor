@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Érték kalkulátor (14 sor)</title>
+</head>
+<body>
+<h2>Antik Kalulkátor</h2>
+
+<form>
+<p>1. Ezüst zsebóra: <input type="number" id="menny1" value="0"> Egységár:  <b>13000</b> Ft</p>
+<p>2. Ezüst gyűrű: <input type="number" id="menny2" value="0"> Egységár:  <b>19500</b> Ft</p>
+<p>3. Ezüst óra: <input type="number" id="menny3" value="0"> Egységár:  <b>19500</b> Ft</p>
+<p>4. Ezüst karkötő: <input type="number" id="menny4" value="0"> Egységár:  <b>19500</b> Ft</p>
+<p>5. Szovjet vörös Csillag: <input type="number" id="menny5" value="0"> Egységár:  <b>26000</b> Ft</p>
+<p>6. Antik gyertyatartó: <input type="number" id="menny6" value="0"> Egységár:  <b>32500</b> Ft</p>
+<p>7. Ékszerdoboz arany kerettel: <input type="number" id="menny7" value="0"> Egységár:  <b>32500</b> Ft</p>
+<p>8. Arany gyűrű: <input type="number" id="menny8" value="0"> Egységár:  <b>32500</b> Ft</p>
+<p>9. Ezüst nyaklánc: <input type="number" id="menny9" value="0"> Egységár:  <b>32500</b> Ft</p>
+<p>10. Arany óra: <input type="number" id="menny10" value="0"> Egységár:  <b>39000</b> Ft</p>
+<p>11. Arany nyaklánc: <input type="number" id="menny11" value="0"> Egységár:  <b>39000</b> Ft</p>
+<p>12. Arany szobor: <input type="number" id="menny12" value="0"> Egységár:  <b>52000</b> Ft</p>
+<p>13. Gyémánt gyűrű: <input type="number" id="menny13" value="0"> Egységár:  <b>58500</b> Ft</p>
+<p>14. Gyámént nyaklánc: <input type="number" id="menny14" value="0"> Egységár:  <b>65000</b> Ft</p>
+</form>
+
+<button onclick="szamolj()">Számol</button>
+
+<h3 id="eredmeny"></h3>
+
+<script>
+function szamolj() {
+    // Add meg az egységárakat ebben a tömbben!
+    let egysegarak = [13000, 19500, 19500, 19500, 26000, 32500, 32500, 32500, 32500, 39000, 39000, 52000, 58500, 65000];
+    let osszes = 0;
+    for (let i = 1; i <= 14; i++) {
+        let menny = document.getElementById("menny" + i).valueAsNumber || 0;
+        osszes += menny * egysegarak[i-1];
+    }
+    document.getElementById("eredmeny").innerHTML = `Összesen: ${osszes.toLocaleString()} Ft`;
+}
+</script>
+</body>
+</html> <div id="alairas">Készítette: Ducsai Milán</div>
+
+<style>
+#alairas {
+    position: fixed;      /* mindig ugyanott marad */
+    left: 10px;           /* bal alsó sarok – ha jobb oldalra akarod, ezt helyett: right: 10px; */
+    bottom: 10px;         /* alsó margó */
+    font-size: 14px;      
+    color: gray;          /* halványszürke szín */
+    font-family: Arial, sans-serif;
+}
+</style>
+
